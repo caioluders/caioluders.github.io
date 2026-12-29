@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Deep Paper</title>
-<meta name="claude:search" content="A tool that stores files on paper as very dense colored dots and restores them from scans. Print a check page to learn what your printer can hold, turn a file into a printable A4 PDF, then drop in scans to get the file back. Black, white and yellow, with a close-up of colored dots. Also: paper backup, printable data storage.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Deep Paper Storage</title>
+<meta name="claude:search" content="Deep Paper Storage: a tool that stores files on paper as very dense colored dots and restores them from scans. Print a check page to learn what your printer can hold, turn a file into a printable A4 PDF, then drop in scans to get the file back. Black, white and yellow, with a close-up of colored dots. Also: paper backup, printable data storage.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%2300a9d6' d='M0 0h1v1H0z'/%3E%3Cpath fill='%23e5007d' d='M1 0h1v1H1z'/%3E%3Cpath fill='%23ffd91a' d='M0 1h1v1H0z'/%3E%3Cpath d='M1 1h1v1H1z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width">
 </head><body>
@@ -1054,7 +1054,7 @@ safe() {
 { // #max and #safe choose the version; other # links move within the page
   const asked = () => ({ '#max': 'max', '#safe': 'safe' })[location.hash]; let kept = null; try { kept = sessionStorage.getItem('view'); } catch { /* not available */ }
   const now = asked() || (kept === 'safe' ? 'safe' : 'max'); try { sessionStorage.setItem('view', now); } catch { /* not available */ }
-  if (now === 'safe') document.title = 'Deep Paper Safe'; document.body.append(document.getElementById('view-' + now).content.cloneNode(true)); views[now]();
+  if (now === 'safe') document.title = 'Deep Paper Storage: Safe version'; document.body.append(document.getElementById('view-' + now).content.cloneNode(true)); views[now]();
   addEventListener('hashchange', () => { const v = asked(); if (v && v !== now) location.reload(); }); if (location.hash && !asked()) document.querySelector(location.hash.replace(/[^#\w-]/g, ''))?.scrollIntoView();
 }
 </script></body></html>
